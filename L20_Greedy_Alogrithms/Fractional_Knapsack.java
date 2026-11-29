@@ -1,7 +1,7 @@
 import java.util.Arrays;
 import java.util.Comparator;
 public class Fractional_Knapsack {
-    public static void main(String[] args) {
+    public static void main(String[] args) {    // time complexity is O(n)
         int val[] = {60, 100, 120};
         int weight[] = {10, 20, 30};
         int W = 50;
