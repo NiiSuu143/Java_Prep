@@ -5,7 +5,7 @@ import java.util.Comparator;
 public class Indian_Coins {
   public static void main(String args[]) {
     /********
-     * Indian coin
+     * Indian coin -> O(n)
      * We are given an infinite supply of denomination
      * [1, 2, 5, 10, 20 50, 100, 500, 2000]
      * find min no. of cons/notes to make change for a value V.
