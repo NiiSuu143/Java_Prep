@@ -8,13 +8,13 @@ public class Kth_Largest_OddNumber_Range {
         int R = range[1];
 
         if((R & 1) != 0) { // checking R is odd using bit manipulation 
-            int count = (R - L + 2)/2;  // range count
+            int count = (R - L + 2)/2;  // no. of odd in the range
             if(k > count) {
                 return 0;
             }
             return R-2*k+2; // main logic if R is already odd at first
         } else {    // if R is even
-            int count = (R - L + 1)/2;  // range count
+            int count = (R - L + 1)/2;  // no. of odd in the range
             if(k > count) {
                 return 0;
             }
