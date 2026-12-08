@@ -1,3 +1,5 @@
+import java.util.*;
+
 public class BinaryBasic {
     static class Node {
         int data;
@@ -40,14 +42,14 @@ public class BinaryBasic {
         }
 
         // Inorder => O(n)
-        public void inorger(Node root) {
+        public void inorder(Node root) {
             // base case
             if(root == null) {
                 return ;
             }
-            inorger(root.left);
+            inorder(root.left);
             System.out.print(root.data+" ");
-            inorger(root.right);
+            inorder(root.right);
         }
 
         // Postorder => O(n)
@@ -59,6 +61,38 @@ public class BinaryBasic {
             postorder(root.left);
             postorder(root.right);
             System.out.print(root.data+" ");
+        }
+
+        // Level Order => O(n)
+        public void levelorder(Node root) {
+            if(root == null) {
+                return ;
+            }
+
+            Queue<Node> q = new LinkedList<>();
+            q.add(root);
+            q.add(null);
+            
+            while(!q.isEmpty()) {
+                Node currNode = q.remove();
+                if(currNode == null) {
+                    System.out.println();   // print nextLine
+                    if(q.isEmpty()) {
+                        break;
+                    } else {
+                        // add null again in the q for next level
+                        q.add(null);
+                    }
+                } else {
+                    System.out.print(currNode.data+" ");
+                    if(currNode.left != null) {
+                        q.add(currNode.left);
+                    }
+                    if(currNode.right != null) {
+                        q.add(currNode.right);
+                    }
+                }
+            }
         }
     }
 
@@ -74,11 +108,15 @@ public class BinaryBasic {
         System.out.println();
 
         System.out.println("Inorder : ");
-        tree.inorger(root);
+        tree.inorder(root);
         System.out.println();
 
         System.out.println("Postorder : ");
         tree.postorder(root);
+        System.out.println();
+
+        System.out.println("Level Order : ");
+        tree.levelorder(root);
         System.out.println();
     }
 }
