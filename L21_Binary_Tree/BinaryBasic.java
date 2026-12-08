@@ -38,6 +38,17 @@ public class BinaryBasic {
             preorder(root.left);
             preorder(root.right);
         }
+
+        // Inorder
+        public void inorger(Node root) {
+            // base case
+            if(root == null) {
+                return ;
+            }
+            inorger(root.left);
+            System.out.print(root.data+" ");
+            inorger(root.right);
+        }
     }
 
     public static void main(String[] args) {
@@ -47,5 +58,7 @@ public class BinaryBasic {
         System.out.println("Root : "+root.data);
 
         tree.preorder(root);
+        System.out.println();
+        tree.inorger(root);;
     }
 }
