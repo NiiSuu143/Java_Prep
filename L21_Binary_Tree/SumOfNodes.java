@@ -1,4 +1,4 @@
-public class CountOf_Tree {
+public class SumOfNodes {
     static class Node {
         int data;
         Node left;
@@ -11,17 +11,17 @@ public class CountOf_Tree {
     }
 
     static class BinaryTree {
-        public int count(Node root) {   // time complexity => O(n)
-            // base case
+        public int sum(Node root) { // O(n)
+            // base case 
             if(root == null) {
                 return 0;
             }
-
-            // recursion
-            int leftCount = count(root.left);
-            int rightCount = count(root.right);
-            int treeCount = leftCount + 1 + rightCount; // +1 is for count of currNode(currTree) itself
-            return treeCount;
+            // recursion part
+            int currValue = root.data;
+            int leftSum = sum(root.left);
+            int rightSum = sum(root.right);
+            int total = leftSum + currValue + rightSum; // +currValue to add the currRoot data
+            return total;
         }
     }
     public static void main(String[] args) {
@@ -33,6 +33,6 @@ public class CountOf_Tree {
         root.right.right = new Node(6);
 
         BinaryTree tree = new BinaryTree();
-        System.out.println("Count of Nodes = "+tree.count(root));
+        System.out.println("Sum of Nodes = "+tree.sum(root));
     }
 }
