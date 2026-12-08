@@ -27,7 +27,7 @@ public class BinaryBasic {
             return newNode;
         }
 
-        // Preorder print
+        // Preorder print => O(n)
         public void preorder(Node root) {
             // base case
             if(root == null) {
@@ -39,7 +39,7 @@ public class BinaryBasic {
             preorder(root.right);
         }
 
-        // Inorder
+        // Inorder => O(n)
         public void inorger(Node root) {
             // base case
             if(root == null) {
@@ -49,16 +49,36 @@ public class BinaryBasic {
             System.out.print(root.data+" ");
             inorger(root.right);
         }
+
+        // Postorder => O(n)
+        public void postorder(Node root) {
+            // base case 
+            if(root == null) {
+                return ;
+            }
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.data+" ");
+        }
     }
 
     public static void main(String[] args) {
         int nodes[] = {1, 2, 4, -1, -1, 5, -1, -1, 3, -1, 6, -1, -1};
         BinaryTree tree = new BinaryTree();
         Node root = tree.buildTree(nodes);
+
         System.out.println("Root : "+root.data);
 
+        System.out.println("Preorder : ");
         tree.preorder(root);
         System.out.println();
-        tree.inorger(root);;
+
+        System.out.println("Inorder : ");
+        tree.inorger(root);
+        System.out.println();
+
+        System.out.println("Postorder : ");
+        tree.postorder(root);
+        System.out.println();
     }
 }
