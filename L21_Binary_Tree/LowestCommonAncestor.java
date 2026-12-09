@@ -49,8 +49,8 @@ public class LowestCommonAncestor {
         ArrayList<Node> path1 = new ArrayList<>();
         ArrayList<Node> path2 = new ArrayList<>();
 
-        getPath(root, n1, path1);   // get path1
-        getPath(root, n2, path2);   // get path2
+        getPath(root, n1, path1);   // get path1 -> O(n)
+        getPath(root, n2, path2);   // get path2 -> O(n)
 
         // last common ancestor
         int i = 0;
