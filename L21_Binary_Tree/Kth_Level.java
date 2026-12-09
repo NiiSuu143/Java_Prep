@@ -1,3 +1,5 @@
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class Kth_Level {
 
@@ -12,17 +14,42 @@ public class Kth_Level {
         }
     }
 
-    // public static void kLevel_Iteration(Node root, int k) {
-    //     int level = 1;
-    //     while(root != null) {
-    //         if(level == k) {
-    //             System.out.print(root.data+" ");
-    //         } 
-            
-    //         level++;
-    //         root = root.left;
-    //     }
-    // }
+    public static void kLevel_Iteration(Node root, int k) {
+        Queue<Node> q = new LinkedList<>();
+        q.add(root);
+        q.add(null);
+        int level = 1;
+
+        while(!q.isEmpty()) {
+            Node currNode = q.remove();
+            if(currNode == null) {
+                if(level == k) {
+                    System.out.println();
+                    return ;    // done with level k, no need to traverse deeper
+                }
+                level++;
+
+                if(q.isEmpty()) {
+                    break;
+                } else {
+                    q.add(null);
+                }
+            } else {
+                // checking level == k
+                if(level == k) {
+                    System.out.print(currNode.data+" ");
+                }
+
+                if(currNode.left != null) {
+                    q.add(currNode.left);
+                }
+
+                if(currNode.right != null) {
+                    q.add(currNode.right);
+                }
+            }
+        }
+    }
 
     public static void kLevel(Node root, int level, int k) {
         // base case
@@ -58,6 +85,11 @@ public class Kth_Level {
         root.right.right = new Node(7);
 
         int k = 3;
+        System.out.println("Recursion one : ");
         kLevel(root, 1, k);
+        System.out.println();
+
+        System.out.println("Iteration one : ");
+        kLevel_Iteration(root, k);
     }
 }
