@@ -41,7 +41,10 @@ public class LowestCommonAncestor {
         return false;
     }
 
-    // time complexity => O(n)
+    /*****
+     * time complexity => O(n)
+     * space complexity -> O(n) because we used 2 ArrayList
+     * *****/ 
     public static Node lca(Node root, int n1, int n2) {
         ArrayList<Node> path1 = new ArrayList<>();
         ArrayList<Node> path2 = new ArrayList<>();
