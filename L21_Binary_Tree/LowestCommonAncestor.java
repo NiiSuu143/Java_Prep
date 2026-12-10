@@ -72,7 +72,11 @@ public class LowestCommonAncestor {
 
     }
 
-    // Lowest common Ancestor -> Approach 2
+    /********
+     * Lowest common Ancestor -> Approach 2
+     * Time complexity = O(n)
+     * Space complexity = O(1)
+     * *********/ 
     public static Node lca2(Node root, int n1, int n2) {
         // base case
         if(root == null || root.data == n1 || root.data == n2) {
