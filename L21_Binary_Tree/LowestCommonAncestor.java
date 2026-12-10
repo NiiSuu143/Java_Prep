@@ -42,6 +42,7 @@ public class LowestCommonAncestor {
     }
 
     /*****
+     * Lowest Common Ancestor -> Approach one
      * time complexity => O(n)
      * space complexity -> O(n) because we used 2 ArrayList
      * *****/ 
@@ -70,6 +71,32 @@ public class LowestCommonAncestor {
         return lca;
 
     }
+
+    // Lowest common Ancestor -> Approach 2
+    public static Node lca2(Node root, int n1, int n2) {
+        // base case
+        if(root == null || root.data == n1 || root.data == n2) {
+            return root;
+        }
+
+        // check for the left and right
+        Node leftLca = lca2(root.left, n1, n2);
+        Node rightLca = lca2(root.right, n1, n2);
+
+        // if leftLca == null then return rightLca ans vice versa
+        if(leftLca == null) {
+            return rightLca;
+        }
+
+        // if rightLca == null then return leftNull ans vice versa
+        if(rightLca == null) {
+            return leftLca;
+        }
+
+        return root;
+
+
+    }
     public static void main(String[] args) {
             /*******
                     1
@@ -87,7 +114,8 @@ public class LowestCommonAncestor {
         root.right.left = new Node(6);
         root.right.right = new Node(7);
 
-        int n1 = 4, n2 = 5;
-        System.out.println(lca(root, n1, n2).data);
+        int n1 = 4, n2 = 6;
+        // System.out.println(lca(root, n1, n2).data);
+        System.out.println(lca2(root, n1, n2).data);
     }
 }
