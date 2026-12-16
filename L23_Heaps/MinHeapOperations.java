@@ -4,6 +4,7 @@ public class MinHeapOperations {
     static class Heap {
         ArrayList<Integer> arr = new ArrayList<>();
 
+        // add element
         public void add(int data) { // O(n)
             // add at the last
             arr.add(data);
@@ -16,7 +17,16 @@ public class MinHeapOperations {
                 int temp = arr.get(x);
                 arr.set(x, arr.get(par));
                 arr.set(par, temp);
+
+                // update x and par for next comparision
+                x = par;
+                par = (x-1)/2;
             }
+        }
+
+        // peek()
+        public int peek() {
+            return arr.get(0);
         }
     }
     public static void main(String[] args) {
@@ -28,7 +38,8 @@ public class MinHeapOperations {
         h.add(10);
         h.add(1);
 
-        // print min heap
+        // peek() -> min. or root of MinHeap
+        System.out.println(h.peek());
         
     }  
 }
