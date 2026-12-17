@@ -24,7 +24,7 @@ public class Linked_HashSet {
 
         System.out.println();
 
-        // print hashSet
+        // print LinkedHashSet
         for(String city : lhs) {
             System.out.println(city);
         }
