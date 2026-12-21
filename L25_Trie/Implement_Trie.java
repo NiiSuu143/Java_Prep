@@ -26,13 +26,32 @@ public class Implement_Trie {
             curr = curr.children[idx];
         }
 
-        // need to make endOfWord = ture at the end of word
+        // need to assign endOfWord = ture at the end of word
         curr.eow = true;
+    }
+
+    // search in Trie tree -> O(L)
+    public static  boolean search(String key) {
+        Node curr = root;
+        for(int level=0; level<key.length(); level++) {
+            int idx = key.charAt(level) - 'a';
+            if(curr.children[idx] == null) {
+                return false;
+            }
+
+            curr = curr.children[idx];
+        }
+
+        // need to check endOfWord is true or not
+        return curr.eow == true;
     }
     public static void main(String[] args) {
         String words[] = {"the", "a", "there", "their", "any", "thee"};
         for(int i=0; i<words.length; i++) {
             insert(words[i]);
         }
+
+        System.out.println(search("any"));
+        System.out.println(search("thor"));
     }
 }
