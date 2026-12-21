@@ -40,8 +40,8 @@ public class WordBreakProblem {
         return curr.eow == true;    // checking eow is true or not
     }
 
-    // wordBreak()
-    public static boolean wordBreak(String key) {
+    // wordBreak() -> O(L)
+    public static boolean wordBreak(String key) {   
         /**
          * base case -> when going deep inside the recursion
          * and whole key is in 1st part and 2nd part is empty then 
