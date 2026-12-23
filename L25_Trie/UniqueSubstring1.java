@@ -1,4 +1,4 @@
-public class UniqueSubstring {
+public class UniqueSubstring1 {
     static class Node {     
         Node[] children = new Node[26]; // 'a' to 'z'
         boolean eow = false;    // endOfWord
