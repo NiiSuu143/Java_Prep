@@ -67,5 +67,12 @@ public class AdjacencyList {
             Edge e = graph[3].get(i);   // src, dest, wt
             System.out.println(e.dest);
        }
+       System.out.println();
+
+       // 1's neightbours
+       for(int i=0; i<graph[1].size(); i++) {
+            Edge e = graph[1].get(i);   // src, dest, wt
+            System.out.println(e.dest);
+       }
     }
 }
