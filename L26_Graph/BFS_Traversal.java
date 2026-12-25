@@ -85,7 +85,7 @@ public class BFS_Traversal {
         ArrayList<Edge> graph[] = new ArrayList[V];
         createGraph(graph);
 
-        bfs(graph);
+        bfs(graph); // 0 1 2 3 4 5 6
         
     }
 }
