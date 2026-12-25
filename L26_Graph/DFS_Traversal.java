@@ -58,6 +58,26 @@ public class DFS_Traversal {
 
     }
 
+    // hasPath -> O(V+E) or O(n)
+    public static boolean hasPath(ArrayList<Edge> graph[], int src, int dest, boolean visited[]) {
+        if(src == dest) {
+            return true;
+        }
+
+        // visit curr
+        int curr = src;
+        visited[curr] = true;
+
+        for(int i=0; i<graph[curr].size(); i++) {
+            Edge e = graph[curr].get(i);
+            // e.dest = neighbour
+            if(!visited[e.dest] && hasPath(graph, e.dest, dest, visited)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String[] args) {
          /*
 
@@ -75,9 +95,12 @@ public class DFS_Traversal {
         ArrayList<Edge> graph[] = new ArrayList[V];
         createGraph(graph);
 
-        boolean visited[] = new boolean[V];
         int curr = 0;
-        dfs(graph, curr, visited);  // O 1 3 4 2 5 6
+        dfs(graph, curr, new boolean [V]);  // O 1 3 4 2 5 6
+        System.out.println();
+
+        // hasPath
+        System.out.println(hasPath(graph, 0, 5, new boolean[V]));
 
     }
 }
