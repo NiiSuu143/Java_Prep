@@ -33,7 +33,7 @@ public class DetectCycle_DFS {
         graph[4].add(new Edge(4, 3));
     }
 
-    // detectCycle
+    // detectCycle using modified DFS -> O(V+E)
     public static boolean detectCycle(ArrayList<Edge> graph[]) {
         boolean visited[] = new boolean[graph.length];
         // this loop is for checking connected components of the graph
